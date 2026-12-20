@@ -5,7 +5,7 @@
     "devDependencies": {
         "@biomejs/biome": "2.6.11",
         "bower": "1.8.14",
-        "connect-livereload": "~0.2.0",
+        "connect-livereload": "~0.6.1",
         "grunt": "~0.4.1",
         "grunt-bower-requirejs": "~0.4.1",
         "grunt-cli": "~0.1.13",
