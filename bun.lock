@@ -23,7 +23,7 @@
         "grunt-contrib-watch": "~0.4.0",
         "grunt-open": "~0.2.0",
         "grunt-rev": "~0.1.0",
-        "grunt-usemin": "~0.1.10",
+        "grunt-usemin": "~3.1.1",
         "grunt-vulcanize": "~0.1.1",
         "load-grunt-tasks": "~0.2.0",
         "mocha": "^12.0.3",
@@ -128,7 +128,7 @@
 
     "dateformat": ["dateformat@1.0.2-1.2.3", "", {}, "sha512-AXvW8g7tO4ilk5HgOWeDmPi/ZPaCnMJ+9Cg1I3p19w6mcvAAXBuuGEXAxybC+Djj1PSZUiHUcyoYu7WneCX8gQ=="],
 
-    "debug": ["debug@4.4.3", "", { "dependencies": { "ms": "^2.1.3" }, "peerDependencies": { "supports-color": "*" }, "optionalPeers": ["supports-color"] }, "sha512-RGwwWnwQvkVfavKVt22FGLw+xYSdzARwm0ru6DhTVA3umU5hZc28V3kO4stgYryrTlLpuvgI9GiijltAjNbcqA=="],
+    "debug": ["debug@2.6.9", "", { "dependencies": { "ms": "2.0.0" } }, "sha512-bC7ElrdJaJnPbAP+1EotYvqZsb3ecl5wi6Bfi6BJTUcNowp6cvspg0jXznRTKDjm/E7AdgFBVeAPVMNcKGsHMA=="],
 
     "decamelize": ["decamelize@1.2.0", "", {}, "sha512-z2S+W9X73hAUUki+N+9Za2lBlun89zigOyGrsax+KUQ6wKW4ZoWpEYBkGhQjwAjjDCkWxhY0VKEhk8wzY7F5cA=="],
 
@@ -226,7 +226,7 @@
 
     "grunt-rev": ["grunt-rev@0.1.0", "", {}, "sha512-vtj72cmiWR8EgHwJgApVdXrSYlghBd2slrjCmFF/Dnmp+zzS5cGOhuSMa1mvZ6r2MjdefxM1XGjVpxVUuwtPSg=="],
 
-    "grunt-usemin": ["grunt-usemin@0.1.13", "", { "peerDependencies": { "grunt": "~0.4.0" } }, "sha512-ZCg8gtGnJ8Byh+Uo0oVd/0cSKy771ckaMqUzViFtzI2akQnqaFzXZ2BzIhp9UDBdtuwst2Ap0gT+zCfzG6DtNQ=="],
+    "grunt-usemin": ["grunt-usemin@3.1.1", "", { "dependencies": { "chalk": "^1.1.1", "debug": "^2.1.3", "lodash": "^3.6.0", "path-exists": "^1.0.0" }, "peerDependencies": { "grunt": ">=0.4.0" } }, "sha512-73g3KOfB2gAxPk5qV1dgfcw/H6cg2S2YPHzt5ssPCiaNXOrN15HzGzP31il+tQymyP/MYYhRAOR+o7F5UGny/A=="],
 
     "grunt-vulcanize": ["grunt-vulcanize@0.1.2", "", { "dependencies": { "vulcanize": "~0.1.9" } }, "sha512-GT0y87tVQoMDVfXfoWimnDmttsS+mSUg1y2/12CSS4JMymwZzkBqOnsdyWE/hs8ZmT8PoEgfPW3homCTcOKGZQ=="],
 
@@ -309,6 +309,8 @@
     "optipng-bin": ["optipng-bin@0.2.6", "", { "dependencies": { "colors": "~0.6.0", "mocha": "~1.9.0", "request": "~2.16.6", "tar": "~0.1.17", "which": "~1.0.5" }, "bin": { "optipng-bin": "bin/optipng-bin" } }, "sha512-qRwSo+2s2PPKpe1PHUY4TG2JBF3d6hz4QodxfLZNf4duKKGMzP+XLhQMvgQUpUEPinNisJpoRHyiIh0yay+V5Q=="],
 
     "parse-ms": ["parse-ms@1.0.1", "", {}, "sha512-LpH1Cf5EYuVjkBvCDBYvkUPh+iv2bk3FHflxHkpCYT0/FZ1d3N3uJaLiHr4yGuMcFUhv6eAivitTvWZI4B/chg=="],
+
+    "path-exists": ["path-exists@1.0.0", "", {}, "sha512-BD2vrQBPFI3VkVKzTrOmaG2WtPQoduNXu1A5tLYMOW8RN6G9CdhdSkmw+ljxUkJcj4pbXQGw0lzl7MFLnhba9Q=="],
 
     "path-scurry": ["path-scurry@2.0.2", "", { "dependencies": { "lru-cache": "^11.0.0", "minipass": "^7.1.2" } }, "sha512-3O/iVVsJAPsOnpwWIeD+d6z/7PmqApyQePUtCndjatj/9I5LylHvt5qluFaBT3I5h3r1ejfR056c+FCv+NnNXg=="],
 
@@ -404,6 +406,8 @@
 
     "connect/debug": ["debug@0.7.4", "", {}, "sha512-EohAb3+DSHSGx8carOSKJe8G0ayV5/i609OD0J2orCkuyae7SyZSz2aoLmQF2s0Pj5gITDebwPH7GFBlqOUQ1Q=="],
 
+    "debug/ms": ["ms@2.0.0", "", {}, "sha512-Tpp60P6IUJDTuOq/5Z8cdskzJujfwqfOTkrwIwj7IRISpnkJnT6SyJ4PCPnGMoFjC9ddhal5KVIYtAt97ix05A=="],
+
     "fileset/glob": ["glob@3.2.11", "", { "dependencies": { "inherits": "2", "minimatch": "0.3" } }, "sha512-hVb0zwEZwC1FXSKRPFTeOtN7AArJcJlI6ULGLtrstaswKNlrTJqAA+1lYlSUop4vjA423xlBzqfVS3iWGlqJ+g=="],
 
     "fileset/minimatch": ["minimatch@0.3.0", "", { "dependencies": { "lru-cache": "2", "sigmund": "~1.0.0" } }, "sha512-WFX1jI1AaxNTZVOHLBVazwTWKaQjoykSzCBNXB72vDTCzopQGtyP91tKdFK5cv1+qMwPyiTu1HqUriqplI8pcA=="],
@@ -434,6 +438,10 @@
 
     "grunt-legacy-log-utils/underscore.string": ["underscore.string@2.3.3", "", {}, "sha512-hbD5MibthuDAu4yA5wxes5bzFgqd3PpBJuClbRxaNddxfdsz+qf+1kHwrGQFrmchmDHb9iNU+6EHDn8uj0xDJg=="],
 
+    "grunt-usemin/chalk": ["chalk@1.1.3", "", { "dependencies": { "ansi-styles": "^2.2.1", "escape-string-regexp": "^1.0.2", "has-ansi": "^2.0.0", "strip-ansi": "^3.0.0", "supports-color": "^2.0.0" } }, "sha512-U3lRVLMSlsCfjqYPbLyVv11M9CPW4I728d6TCKMAOJueEeB9/8o+eSsMnxPJD+Q+K909sdESg7C+tIkoH6on1A=="],
+
+    "grunt-usemin/lodash": ["lodash@3.10.1", "", {}, "sha512-9mDDwqVIma6OZX79ZlDACZl8sBm0TEnkf99zV3iMA4GzkIT/9hiqP5mY0HoT1iNLCrKc/R1HByV+yJfRWVJryQ=="],
+
     "htmlparser2/domutils": ["domutils@1.3.0", "", { "dependencies": { "domelementtype": "1" } }, "sha512-1UdPmldjSGewOuWE40YYFZB1Q4im4LZoCMXGYeTeLz3R9hvxrDYJPRcPHXR4yBbubQebgGNCY2hwpJxmAiUMzQ=="],
 
     "jade/mkdirp": ["mkdirp@0.3.0", "", {}, "sha512-OHsdUcVAQ6pOtg5JYWpCBo9W/GySVuwvP9hueRMW7UqshC0tbfzLv8wjySTPm3tfUZ/21CE9E1pJagOA91Pxew=="],
@@ -441,6 +449,8 @@
     "jpegtran-bin/mocha": ["mocha@1.9.0", "", { "dependencies": { "commander": "0.6.1", "debug": "*", "diff": "1.0.2", "growl": "1.7.x", "jade": "0.26.3", "mkdirp": "0.3.3", "ms": "0.3.0" }, "bin": { "mocha": "./bin/mocha", "_mocha": "./bin/_mocha" } }, "sha512-Jl+ayJV6248+dwVqmWfz46GNv2wUMeKUorcwDaYiGUnCzSXO0cT3sxri3he8YvUHXfwnE9et+sibGOxvded1GQ=="],
 
     "maxmin/figures": ["figures@3.2.0", "", { "dependencies": { "escape-string-regexp": "^1.0.5" } }, "sha512-yaduQFRKLXYOGgEn6AZau90j3ggSOyiqXU0F9JZfeXYhNa+Jk4X+s45A2zg5jns87GAFa34BBm2kXw4XpNcbdg=="],
+
+    "mocha/debug": ["debug@4.4.3", "", { "dependencies": { "ms": "^2.1.3" }, "peerDependencies": { "supports-color": "*" }, "optionalPeers": ["supports-color"] }, "sha512-RGwwWnwQvkVfavKVt22FGLw+xYSdzARwm0ru6DhTVA3umU5hZc28V3kO4stgYryrTlLpuvgI9GiijltAjNbcqA=="],
 
     "mocha/glob": ["glob@13.0.7", "", { "dependencies": { "minimatch": "^10.2.2", "minipass": "^7.1.3", "path-scurry": "^2.0.2" } }, "sha512-wfsFgXQ8A3SEI9XGf7Nl3Y9l7ffSrGh7SUCT7vU/2CzYPep9kjxAn1S40F9OPKxAMGCVl7HtNlJhrCJUeUq83g=="],
 
@@ -481,6 +491,10 @@
     "findup-sync/glob/inherits": ["inherits@2.0.4", "", {}, "sha512-k/vGaX4/Yla3WzyMCvTQOXYeIHvqOKtnqBduzTHpzpQZzAskKMhZ2K+EnBiSM9zGSoIFeMpXKxa4dYeZIQqewQ=="],
 
     "findup-sync/glob/minimatch": ["minimatch@0.3.0", "", { "dependencies": { "lru-cache": "2", "sigmund": "~1.0.0" } }, "sha512-WFX1jI1AaxNTZVOHLBVazwTWKaQjoykSzCBNXB72vDTCzopQGtyP91tKdFK5cv1+qMwPyiTu1HqUriqplI8pcA=="],
+
+    "grunt-usemin/chalk/ansi-styles": ["ansi-styles@2.2.1", "", {}, "sha512-kmCevFghRiWM7HB5zTPULl4r9bVFSWjz62MhqizDGUrq2NWuNMQyuv4tHHoKJHs69M/MF64lEcHdYIocrdWQYA=="],
+
+    "grunt-usemin/chalk/supports-color": ["supports-color@2.0.0", "", {}, "sha512-KKNVtd6pCYgPIKU4cp2733HWYCpplQhddZLBUryaAHou723x+FRzQ5Df824Fj+IyyuiQTRoub4SnIFfIcrp70g=="],
 
     "jpegtran-bin/mocha/debug": ["debug@0.7.4", "", {}, "sha512-EohAb3+DSHSGx8carOSKJe8G0ayV5/i609OD0J2orCkuyae7SyZSz2aoLmQF2s0Pj5gITDebwPH7GFBlqOUQ1Q=="],
 
