@@ -4,6 +4,7 @@
     "dependencies": {},
     "devDependencies": {
         "@biomejs/biome": "2.6.11",
+        "bower": "1.8.14",
         "connect-livereload": "~0.2.0",
         "grunt": "~0.4.1",
         "grunt-bower-requirejs": "~0.4.1",
@@ -18,12 +19,12 @@
         "grunt-contrib-imagemin": "0.1.4",
         "grunt-contrib-uglify": "~0.2.0",
         "grunt-contrib-watch": "~0.4.0",
-        "grunt-mocha": "~0.3.1",
         "grunt-open": "~0.2.0",
         "grunt-rev": "~0.1.0",
         "grunt-usemin": "~0.1.10",
         "grunt-vulcanize": "~0.1.1",
         "load-grunt-tasks": "~0.2.0",
+        "mocha": "^12.0.3",
         "time-grunt": "~0.1.0"
     },
     "engines": {
@@ -32,7 +33,7 @@
     "packageManager": "bun@1.4.4",
     "scripts": {
         "lint": "biome check",
-        "build": "grunt build",
-        "test": "grunt test"
+        "build": "bower install && grunt build",
+        "test": "mocha test/spec"
     }
 }

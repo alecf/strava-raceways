@@ -83,16 +83,6 @@ module.exports = (grunt) => {
             dist: ['.tmp', '<%= yeoman.dist %>/*'],
             server: '.tmp',
         },
-        mocha: {
-            all: {
-                options: {
-                    run: true,
-                    urls: [
-                        'http://localhost:<%= connect.options.port %>/index.html',
-                    ],
-                },
-            },
-        },
 
         useminPrepare: {
             html: '<%= yeoman.app %>/index.html',
@@ -210,15 +200,13 @@ module.exports = (grunt) => {
         ]);
     });
 
-    grunt.registerTask('test', [
-        'clean:server',
-
-        'connect:test',
-        'mocha',
-    ]);
+    grunt.registerTask('mkdist', () => {
+        grunt.file.mkdir(yeomanConfig.dist);
+    });
 
     grunt.registerTask('build', [
         'clean:dist',
+        'mkdist',
 
         'vulcanize',
         'useminPrepare',

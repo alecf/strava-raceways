@@ -36,6 +36,9 @@
                 "noAssignInExpressions": "warn",
                 "noDoubleEquals": "warn",
                 "noRedeclare": "warn"
+            },
+            "complexity": {
+                "useArrowFunction": "off"
             }
         }
     }

@@ -11,8 +11,8 @@ Strava Raceways builds a 3D model of runs and rides. Python (Google App Engine) 
 - Package manager: Bun only (`packageManager` in `package.json`). Never use npm, pnpm or yarn, and commit `bun.lock`.
 - Install: `bun install --ignore-scripts` (old `jpegtran-bin` postinstall fails on current Node).
 - Lint: `bun run lint` (Biome is the only linter; do not add ESLint or JSHint).
-- Test: `bun run test`. Build: `bun run build`.
-- Known failures that predate this file: `bun run test` (Grunt Mocha) and `bun run build` (needs `app/bower_components`; Bower dependencies conflict) fail, as does `python3 -m unittest discover tests`. The CI `test` and `build` jobs are non-blocking until fixed. There is no type check (no TypeScript).
+- Test: `bun run test` (Mocha in Node). Build: `bun run build` (runs `bower install`, then Grunt; Bower needs the `webcomponentsjs` resolution in `bower.json`).
+- Known failure that predates this file: `python3 -m unittest discover tests` (needs Python 2-era deps), so CI does not run it. There is no type check (no TypeScript).
 
 ## Pull requests
 
