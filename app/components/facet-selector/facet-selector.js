@@ -7,10 +7,10 @@ Polymer('facet-selector', {
         },
         values: [],
     },
-    filterValues: function() {
+    filterValues: function () {
         var results = [];
         var coreItems = this.shadowRoot.querySelectorAll('core-item');
-        for (var i=0; i < coreItems.length; i++) {
+        for (var i = 0; i < coreItems.length; i++) {
             var coreItem = coreItems[i];
             var dataItem = coreItem.templateInstance.model.value;
             // surely there's a better way to test selection?
@@ -22,9 +22,9 @@ Polymer('facet-selector', {
 
         return results;
     },
-    valueSelected: function(e) {
-        console.log("Value selected:", e);
-        console.log("templateInstance: ", e.detail.item.templateInstance);
+    valueSelected: function (e) {
+        console.log('Value selected:', e);
+        console.log('templateInstance: ', e.detail.item.templateInstance);
         var model = e.detail.item.templateInstance.model;
         e.stopPropagation();
         var facetEvent = new CustomEvent('facet-value');
@@ -33,8 +33,8 @@ Polymer('facet-selector', {
         try {
             facetEvent.value = model.value;
             this.dispatchEvent(facetEvent);
-        } catch(ex) {
-            console.error("Oops, bad value in .value? ", model.value, ": ", e);
+        } catch (ex) {
+            console.error('Oops, bad value in .value? ', model.value, ': ', e);
         }
     },
 });

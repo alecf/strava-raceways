@@ -11,11 +11,10 @@ function XHRContext(progress) {
 
     function update_progress() {
         progress(total_started, total_complete);
-        if (total_started == total_complete)
-            total_started = total_complete = 0;
+        if (total_started == total_complete) total_started = total_complete = 0;
     }
 
-    return function(url, params) {
+    return (url, params) => {
         total_started += 1;
         progress(total_started, total_complete);
         var xhr = new XMLHttpRequest();
@@ -23,28 +22,29 @@ function XHRContext(progress) {
             var p = [];
             for (var key in params) {
                 var value = params[key] || '';
-                p.push(encodeURIComponent(key) + '=' +
-                       encodeURIComponent(value));
+                p.push(
+                    encodeURIComponent(key) + '=' + encodeURIComponent(value),
+                );
             }
             url += '?' + p.join('&');
         }
-        var p = new Promise(function(resolve, reject) {
+        var p = new Promise((resolve, reject) => {
             try {
                 LASTXHR = xhr;
                 xhr.open('GET', url, true);
-                xhr.onload = function() {
+                xhr.onload = () => {
                     // console.error("Got response from ", url, ": ", xhr.responseText);
                     try {
                         var response = JSON.parse(xhr.responseText);
                         resolve(response);
-                    } catch(ex) {
-                        console.trace(ex, " in ", xhr.responseText);
+                    } catch (ex) {
+                        console.trace(ex, ' in ', xhr.responseText);
                         reject(ex);
                     }
                     total_complete += 1;
                     update_progress();
                 };
-                xhr.onloadend = function(e) {
+                xhr.onloadend = (e) => {
                     total_complete += 1;
                     update_progress();
                     reject(e);
@@ -52,10 +52,10 @@ function XHRContext(progress) {
                 //console.log("Requesting ", url);
                 xhr.send();
             } catch (ex) {
-                total_complete +=1;
+                total_complete += 1;
                 update_progress();
                 reject(ex);
-            };
+            }
         });
         p.request = xhr;
         return p;

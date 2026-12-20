@@ -7,24 +7,24 @@
 // .. return here
 // loop will run...
 
-
 function EventLoop() {
     this._dirty = false;
     this._callbacks = [];
 }
 
-EventLoop.prototype.run = function() {
+EventLoop.prototype.run = () => {};
 
-};
+Object.defineProperty(EventLoop.prototype, 'dirty', {
+    get: function () {
+        return this._dirty;
+    },
+    set: function (d) {
+        this._dirty = d;
+        this.schedule();
+    },
+});
 
-Object.defineProperty(EventLoop.prototype,
-                      'dirty', {
-                          get: function() { return this._dirty; },
-                          set: function(d) { this._dirty = d;
-                                             this.schedule(); }
-                      });
-
-EventLoop.prototype.tick = function() {
+EventLoop.prototype.tick = function () {
     var callbacks = this._callbacks.splice(0, this._callbacks.length);
     for (var i = 0; i < callbacks.length; ++i) {
         var f = callbacks[i];
@@ -33,12 +33,12 @@ EventLoop.prototype.tick = function() {
     this.schedule();
 };
 
-EventLoop.prototype.do = function(callback) {
+EventLoop.prototype.do = function (callback) {
     this._callbacks.push(callback);
     this.dirty = true;
 };
 
-EventLoop.prototype.schedule = function() {
+EventLoop.prototype.schedule = function () {
     if (this.dirty) {
         this.requestAnimationFrame(this.tick.bind(this));
     }

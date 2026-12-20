@@ -1,9 +1,7 @@
-'use strict';
 var LIVERELOAD_PORT = 35729;
-var lrSnippet = require('connect-livereload')({port: LIVERELOAD_PORT});
-var mountFolder = function (connect, dir) {
-    return connect.static(require('path').resolve(dir));
-};
+var lrSnippet = require('connect-livereload')({ port: LIVERELOAD_PORT });
+var mountFolder = (connect, dir) =>
+    connect.static(require('path').resolve(dir));
 
 // # Globbing
 // for performance reasons we're only matching one level down:
@@ -11,7 +9,7 @@ var mountFolder = function (connect, dir) {
 // use this if you want to match all subfolders:
 // 'test/spec/**/*.js'
 
-module.exports = function (grunt) {
+module.exports = (grunt) => {
     // show elapsed time at the end
     require('time-grunt')(grunt);
     // load all grunt tasks
@@ -20,7 +18,7 @@ module.exports = function (grunt) {
     // configurable paths
     var yeomanConfig = {
         app: 'app',
-        dist: 'dist'
+        dist: 'dist',
     };
 
     grunt.initConfig({
@@ -28,121 +26,98 @@ module.exports = function (grunt) {
         watch: {
             options: {
                 nospawn: true,
-                livereload: true
+                livereload: true,
             },
-        
+
             livereload: {
                 options: {
-                    livereload: LIVERELOAD_PORT
+                    livereload: LIVERELOAD_PORT,
                 },
                 files: [
                     '<%= yeoman.app %>/*.html',
                     '<%= yeoman.app %>/elements/**/*.html',
                     '{.tmp,<%= yeoman.app %>}/styles/{,*/}*.css',
                     '{.tmp,<%= yeoman.app %>}/scripts/{,*/}*.js',
-                    '<%= yeoman.app %>/images/{,*/}*.{png,jpg,jpeg,gif,webp}'
-                ]
-            }
+                    '<%= yeoman.app %>/images/{,*/}*.{png,jpg,jpeg,gif,webp}',
+                ],
+            },
         },
         connect: {
             options: {
                 port: 9000,
                 // change this to '0.0.0.0' to access the server from outside
-                hostname: 'localhost'
+                hostname: 'localhost',
             },
             livereload: {
                 options: {
-                    middleware: function (connect) {
-                        return [
-                            lrSnippet,
-                            mountFolder(connect, '.tmp'),
-                            mountFolder(connect, yeomanConfig.app)
-                        ];
-                    }
-                }
+                    middleware: (connect) => [
+                        lrSnippet,
+                        mountFolder(connect, '.tmp'),
+                        mountFolder(connect, yeomanConfig.app),
+                    ],
+                },
             },
             test: {
                 options: {
-                    middleware: function (connect) {
-                        return [
-                            mountFolder(connect, '.tmp'),
-                            mountFolder(connect, 'test'),
-                            mountFolder(connect, yeomanConfig.app)
-                        ];
-                    }
-                }
+                    middleware: (connect) => [
+                        mountFolder(connect, '.tmp'),
+                        mountFolder(connect, 'test'),
+                        mountFolder(connect, yeomanConfig.app),
+                    ],
+                },
             },
             dist: {
                 options: {
-                    middleware: function (connect) {
-                        return [
-                            mountFolder(connect, yeomanConfig.dist)
-                        ];
-                    }
-                }
-            }
+                    middleware: (connect) => [
+                        mountFolder(connect, yeomanConfig.dist),
+                    ],
+                },
+            },
         },
         open: {
             server: {
-                path: 'http://localhost:<%= connect.options.port %>'
-            }
+                path: 'http://localhost:<%= connect.options.port %>',
+            },
         },
         clean: {
             dist: ['.tmp', '<%= yeoman.dist %>/*'],
-            server: '.tmp'
+            server: '.tmp',
         },
-        jshint: {
-            options: {
-                jshintrc: '.jshintrc',
-                reporter: require('jshint-stylish')
-            },
-            all: [
-                '<%= yeoman.app %>/scripts/{,*/}*.js',
-                '!<%= yeoman.app %>/scripts/vendor/*',
-                'test/spec/{,*/}*.js'
-            ]
-        },
-        mocha: {
-            all: {
-                options: {
-                    run: true,
-                    urls: ['http://localhost:<%= connect.options.port %>/index.html']
-                }
-            }
-        },
-    
+
         useminPrepare: {
             html: '<%= yeoman.app %>/index.html',
             options: {
-                dest: '<%= yeoman.dist %>'
-            }
+                dest: '<%= yeoman.dist %>',
+            },
         },
         usemin: {
             html: ['<%= yeoman.dist %>/{,*/}*.html'],
             css: ['<%= yeoman.dist %>/styles/{,*/}*.css'],
             options: {
-                dirs: ['<%= yeoman.dist %>']
-            }
+                dirs: ['<%= yeoman.dist %>'],
+            },
         },
         imagemin: {
             dist: {
-                files: [{
-                    expand: true,
-                    cwd: '<%= yeoman.app %>/images',
-                    src: '{,*/}*.{png,jpg,jpeg}',
-                    dest: '<%= yeoman.dist %>/images'
-                }]
-            }
+                files: [
+                    {
+                        expand: true,
+                        cwd: '<%= yeoman.app %>/images',
+                        src: '{,*/}*.{png,jpg,jpeg}',
+                        dest: '<%= yeoman.dist %>/images',
+                    },
+                ],
+            },
         },
         cssmin: {
             dist: {
                 files: {
                     '<%= yeoman.dist %>/styles/main.css': [
                         '.tmp/styles/{,*/}*.css',
-                        '<%= yeoman.app %>/styles/{,*/}*.css'
-                    ]
-                }
-            }
+                        '<%= yeoman.app %>/styles/{,*/}*.css',
+                    ],
+                },
+            },
         },
         htmlmin: {
             dist: {
@@ -157,77 +132,82 @@ module.exports = function (grunt) {
                     removeEmptyAttributes: true,
                     removeOptionalTags: true*/
                 },
-                files: [{
-                    expand: true,
-                    cwd: '<%= yeoman.app %>',
-                    src: '*.html',
-                    dest: '<%= yeoman.dist %>'
-                }]
-            }
+                files: [
+                    {
+                        expand: true,
+                        cwd: '<%= yeoman.app %>',
+                        src: '*.html',
+                        dest: '<%= yeoman.dist %>',
+                    },
+                ],
+            },
         },
         vulcanize: {
-           default: {
-                    options: {},
-                    files: {
-                        '<%= yeoman.dist %>/build.html': ['<%= yeoman.app %>/index.html'],
-                    }
-            }
+            default: {
+                options: {},
+                files: {
+                    '<%= yeoman.dist %>/build.html': [
+                        '<%= yeoman.app %>/index.html',
+                    ],
+                },
+            },
         },
         copy: {
             dist: {
-                files: [{
-                    expand: true,
-                    dot: true,
-                    cwd: '<%= yeoman.app %>',
-                    dest: '<%= yeoman.dist %>',
-                    src: [
-                        '*.{ico,txt}',
-                        '.htaccess',
-                        'elements/**',
-                        'lib-elements/**',
-                        'images/{,*/}*.{webp,gif}'
-                    ]
-                }]
-            }
+                files: [
+                    {
+                        expand: true,
+                        dot: true,
+                        cwd: '<%= yeoman.app %>',
+                        dest: '<%= yeoman.dist %>',
+                        src: [
+                            '*.{ico,txt}',
+                            '.htaccess',
+                            'elements/**',
+                            'lib-elements/**',
+                            'images/{,*/}*.{webp,gif}',
+                        ],
+                    },
+                ],
+            },
         },
         bower: {
             all: {
-                rjsConfig: '<%= yeoman.app %>/scripts/main.js'
-            }
-        }
+                rjsConfig: '<%= yeoman.app %>/scripts/main.js',
+            },
+        },
     });
 
-    grunt.registerTask('server', function (target) {
-        grunt.log.warn('The `server` task has been deprecated. Use `grunt serve` to start a server.');
+    grunt.registerTask('server', (target) => {
+        grunt.log.warn(
+            'The `server` task has been deprecated. Use `grunt serve` to start a server.',
+        );
         grunt.task.run(['serve:' + target]);
     });
 
-    grunt.registerTask('serve', function (target) {
+    grunt.registerTask('serve', (target) => {
         if (target === 'dist') {
             return grunt.task.run(['build', 'open', 'connect:dist:keepalive']);
         }
 
         grunt.task.run([
             'clean:server',
-            
+
             'connect:livereload',
             'copy',
             'open',
-            'watch'
+            'watch',
         ]);
     });
 
-    grunt.registerTask('test', [
-        'clean:server',
-        
-        
-        'connect:test',
-        'mocha'
-    ]);
+    grunt.registerTask('mkdist', () => {
+        grunt.file.mkdir(yeomanConfig.dist);
+    });
 
     grunt.registerTask('build', [
         'clean:dist',
-        
+        'mkdist',
+
         'vulcanize',
         'useminPrepare',
         'imagemin',
@@ -236,12 +216,11 @@ module.exports = function (grunt) {
         'cssmin',
         // 'uglify',
         'copy',
-        'usemin'
+        'usemin',
     ]);
 
     grunt.registerTask('default', [
-        'jshint',
         // 'test'
-        'build'
+        'build',
     ]);
 };

@@ -4,36 +4,37 @@
 function Dataset(facetList, xhr, resolution) {
     this.facetList = facetList;
     this.xhr_ = xhr;
-    this._pending_activities =
-        this.xhr_('/api/activities').then(function(response) {
-            console.log("Got activities: ", response);
-            return response.result.activities;
-        });
+    this._pending_activities = this.xhr_('/api/activities').then((response) => {
+        console.log('Got activities: ', response);
+        return response.result.activities;
+    });
 }
 
 /**
  * Get the raw, unfiltered activities.
  */
-Dataset.prototype.raw_activities = function() {
+Dataset.prototype.raw_activities = function () {
     return this._pending_activities;
 };
 
 /**
  * Get the activities after filters have been applied.
  */
-Dataset.prototype.activities = function() {
-    return this._pending_activities.then(function(activities) {
-        return this.run_filters_(activities);
-    }.bind(this));
+Dataset.prototype.activities = function () {
+    return this._pending_activities.then(
+        function (activities) {
+            return this.run_filters_(activities);
+        }.bind(this),
+    );
 };
 
 /**
  * Run the current filters against the raw set of activities.
  */
-Dataset.prototype.run_filters_ = function(activities) {
+Dataset.prototype.run_filters_ = function (activities) {
     var result = [];
     var filters = this.facetList.getFilterValues();
-    console.log("Runnning filters against ", filters);
+    console.log('Runnning filters against ', filters);
     for (var i = 0; i < activities.length; i++) {
         var activity = activities[i];
         var matches = true;
@@ -44,8 +45,10 @@ Dataset.prototype.run_filters_ = function(activities) {
 
             var activity_value = facet.extract(facet.keyPath, activity);
             // Should this be handled by facet.matches?
-            if (facet_value != null &&
-                !facet.matches(facet_value, activity_value)) {
+            if (
+                facet_value != null &&
+                !facet.matches(facet_value, activity_value)
+            ) {
                 matches = false;
                 break;
             }
@@ -56,10 +59,15 @@ Dataset.prototype.run_filters_ = function(activities) {
         }
     }
     return result;
-}
+};
 
-Dataset.prototype.make_filters = function() {
+Dataset.prototype.make_filters = function () {
     // generate filter
-    console.log("List is here: ", this.facetList, " with selectors: ", this.facetList.selectors().length);
+    console.log(
+        'List is here: ',
+        this.facetList,
+        ' with selectors: ',
+        this.facetList.selectors().length,
+    );
     return this.facetList.getFilterValues();
 };
