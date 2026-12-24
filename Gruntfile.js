@@ -97,18 +97,6 @@ module.exports = (grunt) => {
                 dirs: ['<%= yeoman.dist %>'],
             },
         },
-        imagemin: {
-            dist: {
-                files: [
-                    {
-                        expand: true,
-                        cwd: '<%= yeoman.app %>/images',
-                        src: '{,*/}*.{png,jpg,jpeg}',
-                        dest: '<%= yeoman.dist %>/images',
-                    },
-                ],
-            },
-        },
         cssmin: {
             dist: {
                 files: {
@@ -165,7 +153,7 @@ module.exports = (grunt) => {
                             '.htaccess',
                             'elements/**',
                             'lib-elements/**',
-                            'images/{,*/}*.{webp,gif}',
+                            'images/{,*/}*.{png,jpg,jpeg,webp,gif}',
                         ],
                     },
                 ],
@@ -210,7 +198,6 @@ module.exports = (grunt) => {
 
         'vulcanize',
         'useminPrepare',
-        'imagemin',
         'htmlmin',
         // 'concat',
         'cssmin',
